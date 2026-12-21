@@ -1,6 +1,7 @@
 # Leads management: security core
 
 ## Setup (Node 22.18+)
+
 1. `npm install`, copy `.env.example` to `.env.local` and fill it in (URL, anon key, service role key).
 2. `npx supabase init`, `npx supabase link`, `npx supabase db push`.
 3. In Supabase Auth, turn off public sign-ups, add your user, then run:
@@ -14,6 +15,7 @@
 6. `npm run dev`. Deploy on any Next.js host with the same two variables.
 
 ## API
+
 `POST /api/v1/leads` with `X-API-Key`, optional `Idempotency-Key`. JSON body, 32 KB max.
 `form_name` and either `email` or `phone` are required. Limit: 60 requests per minute per key.
 
@@ -25,7 +27,9 @@ Status codes: 201, 400, 401, 403, 413, 422, 429, 500.
 **Call it from your site's server.** A key placed in browser JavaScript is public; the Origin check does not stop scripts.
 
 ## Auth
+
 Add `<your-url>/reset` to the Supabase Auth redirect URLs.
 
 ## Still to build
+
 Site Manager, users, API key and log screens, documentation page, settings, export permission.
