@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+:root { --bg:#f3f5f4; --card:#fff; --ink:#14202b; --mute:#566674; --line:#dde3e7; --accent:#0f6b68; --on:#fff; --side:#102f36; color-scheme:light }
+.dark { --bg:#10171d; --card:#172129; --ink:#e7edf1; --mute:#9aabb8; --line:#2a3742; --accent:#4fc3b0; --on:#08201c; color-scheme:dark }
+@theme inline { --color-bg:var(--bg); --color-card:var(--card); --color-ink:var(--ink); --color-mute:var(--mute);
+  --color-line:var(--line); --color-accent:var(--accent); --color-on:var(--on); --color-side:var(--side); --font-sans:"Source Sans 3",system-ui,sans-serif; --font-serif:"Source Serif 4",Georgia,serif }
+body { background:var(--bg); color:var(--ink); font-size:15px; font-variant-numeric:tabular-nums }
+.card { @apply rounded-2xl border border-line bg-card shadow-sm }
+.field { @apply h-9 rounded-xl border border-line bg-card px-2.5 }
+.btn { @apply h-9 rounded-xl border border-line bg-card px-3 font-medium hover:border-accent disabled:opacity-40 cursor-pointer }
+th, td { @apply border-b border-line px-3 py-2 text-left whitespace-nowrap }
+th { @apply font-medium text-mute }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+h1, h2 { font-family:var(--font-serif); font-weight:600 }
+h2 { font-size:1.15rem }
+.primary { @apply h-10 rounded-xl bg-accent px-4 font-medium text-on cursor-pointer disabled:opacity-50 }
